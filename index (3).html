@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaliPiranth - Play Online Games</title>
+<meta name="claude:search" content="KaliPiranth is a one-page mini game site with nine games to play in the browser: such as snake, memory match, tic tac toe, a math quiz and a reaction test. It has a dark design made for phones.">
+<meta name="description" content="KaliPiranth: play Snake, Tic Tac Toe, Math Quiz and more online for free.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjU2IDYyIDQwMCAzMDAiIHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI5NiIgZmlsbD0iIzEyMGUyNCIvPgo8cmVjdCB4PSI4NiIgeT0iMTEyIiB3aWR0aD0iMzQwIiBoZWlnaHQ9IjIwMCIgcng9IjEwMCIgZmlsbD0iI2ZmNGQ4ZCIvPgo8cGF0aCBkPSJNMTUwIDE4OGgyOHYtMjhoMzJ2MjhoMjh2MzJoLTI4djI4aC0zMnYtMjhoLTI4eiIgZmlsbD0iI2ZmZiIvPgo8Y2lyY2xlIGN4PSIzNDAiIGN5PSIxODYiIHI9IjIwIiBmaWxsPSIjZmZkMjNmIi8+PGNpcmNsZSBjeD0iMzA2IiBjeT0iMjI0IiByPSIyMCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjM3NCIgY3k9IjIyNCIgcj0iMjAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzNDAiIGN5PSIyNjIiIHI9IjIwIiBmaWxsPSIjZmZkMjNmIi8+Cjwvc3ZnPgo=">
+<style>
+body{margin:0;background:#120e24;color:#fff;font:16px/1.5 system-ui,sans-serif;text-align:center}
+main{max-width:440px;margin:auto;padding:16px}
+h1{color:#ffd23f;margin:16px 0}
+button{border:0;border-radius:14px;background:#ff4d8d;color:#fff;font:700 1rem system-ui;padding:14px;touch-action:manipulation;cursor:pointer}
+.menu button{display:block;width:100%;margin:12px 0;background:#211a3d;font-size:1.15rem;padding:22px}
+[hidden]{display:none!important}
+canvas{width:100%;background:#211a3d;border-radius:14px;touch-action:none}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:8px;justify-content:center;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid button{aspect-ratio:1;font-size:2rem;background:#3a2f6b;padding:0}
+#area{position:relative;height:360px;background:#211a3d;border-radius:14px}
+#star{position:absolute;width:64px;height:64px;font-size:2rem;background:none;padding:0}
+.row{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.row button{min-height:80px;font-size:1.8rem}
+.two{grid-template-columns:repeat(2,1fr)}
+</style>
+</head>
+<body>
+<main>
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjU2IDYyIDQwMCAzMDAiIHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI5NiIgZmlsbD0iIzEyMGUyNCIvPgo8cmVjdCB4PSI4NiIgeT0iMTEyIiB3aWR0aD0iMzQwIiBoZWlnaHQ9IjIwMCIgcng9IjEwMCIgZmlsbD0iI2ZmNGQ4ZCIvPgo8cGF0aCBkPSJNMTUwIDE4OGgyOHYtMjhoMzJ2MjhoMjh2MzJoLTI4djI4aC0zMnYtMjhoLTI4eiIgZmlsbD0iI2ZmZiIvPgo8Y2lyY2xlIGN4PSIzNDAiIGN5PSIxODYiIHI9IjIwIiBmaWxsPSIjZmZkMjNmIi8+PGNpcmNsZSBjeD0iMzA2IiBjeT0iMjI0IiByPSIyMCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjM3NCIgY3k9IjIyNCIgcj0iMjAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzNDAiIGN5PSIyNjIiIHI9IjIwIiBmaWxsPSIjZmZkMjNmIi8+Cjwvc3ZnPgo=" alt="" width="120" height="90">
+<h1>KaliPiranth</h1>
+<section id="menu" class="menu">
+<button data-g="snake">🐍 Snake</button>
+<button data-g="memory">🧠 Memory Match</button>
+<button data-g="tap">⭐ Tap the Star</button>
+<button data-g="ttt">❌ Tic Tac Toe</button>
+<button data-g="rps">✊ Rock Paper Scissors</button>
+<button data-g="guess">🔢 Guess the Number</button>
+<button data-g="math">➕ Math Quiz</button>
+<button data-g="react">⚡ Reaction Test</button>
+<button data-g="colour">🎨 Colour Memory</button>
+</section>
+<section id="game" hidden>
+<button id="back">← All games</button> <button id="again">Restart</button>
+<p id="info" aria-live="polite"></p>
+<div id="snake">
+<canvas id="c" width="320" height="320"></canvas>
+<div class="pad"><span></span><button data-d="0,-1" aria-label="Up">▲</button><span></span><button data-d="-1,0" aria-label="Left">◀</button><button data-d="0,1" aria-label="Down">▼</button><button data-d="1,0" aria-label="Right">▶</button></div>
+</div>
+<div id="memory" class="grid"></div>
+<div id="tap"><div id="area"><button id="star" aria-label="Star">⭐</button></div></div>
+<div id="extra"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const info=t=>$('info').textContent=t;
+let current,timer,wait,score;
+function stop(){clearInterval(timer);clearTimeout(wait)}
+
+let body,dir,next,food;
+const ctx=$('c').getContext('2d');
+function place(){do food=[Math.random()*16|0,Math.random()*16|0];while(body.some(p=>p[0]===food[0]&&p[1]===food[1]))}
+function draw(){
+  ctx.clearRect(0,0,320,320);
+  ctx.fillStyle='#ff4d8d';ctx.fillRect(food[0]*20+2,food[1]*20+2,16,16);
+  ctx.fillStyle='#ffd23f';body.forEach(p=>ctx.fillRect(p[0]*20+1,p[1]*20+1,18,18));
+}
+function step(){
+  dir=next;
+  const h=[body[0][0]+dir[0],body[0][1]+dir[1]];
+  const eat=h[0]===food[0]&&h[1]===food[1];
+  const rest=eat?body:body.slice(0,-1);
+  if(h[0]<0||h[1]<0||h[0]>15||h[1]>15||rest.some(p=>p[0]===h[0]&&p[1]===h[1])){stop();info('Game over! Score: '+score);return}
+  body=[h,...rest];
+  if(eat){score++;info('Score: '+score);place()}
+  draw();
+}
+function turn(x,y){if(dir&&(x!==-dir[0]||y!==-dir[1]))next=[x,y]}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>turn(...b.dataset.d.split(',').map(Number)));
+addEventListener('keydown',e=>{const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k&&current==='snake'){e.preventDefault();turn(...k)}});
+
+function memory(){
+  const icons=['🍎','🚗','⚽','🎈','🐱','🌙','🍕','🎸'];
+  const deck=[...icons,...icons];
+  for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
+  let open=[],found=0,moves=0;
+  $('memory').replaceChildren(...deck.map(v=>{
+    const b=document.createElement('button');b.textContent='?';
+    b.onclick=()=>{
+      if(open.length===2||b.textContent!=='?')return;
+      b.textContent=v;open.push(b);
+      if(open.length<2)return;
+      moves++;info('Moves: '+moves);
+      if(open[0].textContent===open[1].textContent){open=[];if(++found===8)info('You won in '+moves+' moves! 🎉')}
+      else wait=setTimeout(()=>{open.forEach(x=>x.textContent='?');open=[]},700);
+    };
+    return b;
+  }));
+  info('Find the matching pairs');
+}
+
+let left,playing;
+function move(){const a=$('area');$('star').style.left=Math.random()*(a.clientWidth-64)+'px';$('star').style.top=Math.random()*(a.clientHeight-64)+'px'}
+$('star').onclick=()=>{if(!playing)return;score++;info('Time: '+left+'  Score: '+score);move()};
+
+const R=n=>Math.random()*n|0;
+function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=()=>f(b);return b}
+function row(items,cls=''){const d=document.createElement('div');d.className='row '+cls;d.append(...items);$('extra').append(d);return d}
+const extra={
+ttt(){
+  const c=Array(9).fill('');let over=false;
+  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const won=m=>lines.some(l=>l.every(i=>c[i]===m));
+  const cells=c.map((_,i)=>btn('',()=>{if(over||c[i])return;put(i,'X');if(!over){const empty=c.map((v,j)=>v?-1:j).filter(j=>j>=0);
+    const pick=m=>empty.find(j=>{c[j]=m;const w=won(m);c[j]='';return w});
+    put(pick('O')??pick('X')??(c[4]?empty[R(empty.length)]:4),'O')}}));
+  function put(i,m){c[i]=m;cells[i].textContent=m;if(won(m)){over=true;info(m==='X'?'You win! 🎉':'Computer wins')}else if(c.every(Boolean)){over=true;info('Draw')}}
+  row(cells);info('You are X');
+},
+rps(){
+  const h=['✊','✋','✌️'];let me=0,pc=0;
+  row(h.map((e,i)=>btn(e,()=>{const j=R(3),r=(i-j+3)%3;if(r===1)me++;if(r===2)pc++;
+    info('Computer: '+h[j]+' — '+['Draw','You win','You lose'][r]+' | You '+me+' : '+pc+' Computer')})));
+  info('Choose one');
+},
+guess(){
+  let n=1+R(100),low=1,high=100,tries=0,typed='';
+  const show=m=>info(m+' | Your number: '+(typed||'_'));
+  const keys=[1,2,3,4,5,6,7,8,9].map(d=>btn(d,()=>{if(typed.length<3){typed+=d;show('Range '+low+'-'+high)}}));
+  keys.push(btn('⌫',()=>{typed=typed.slice(0,-1);show('Range '+low+'-'+high)}),btn(0,()=>{if(typed&&typed.length<3){typed+=0;show('Range '+low+'-'+high)}}),btn('OK',()=>{
+    if(!typed)return;const v=+typed;typed='';tries++;
+    if(v===n){info('Correct! '+tries+' tries 🎉');return}
+    if(v<n)low=Math.max(low,v+1);else high=Math.min(high,v-1);
+    show((v<n?'Too small':'Too big')+', range '+low+'-'+high)}));
+  row(keys);show('Guess 1 to 100');
+},
+math(){
+  let n=0,right=0;const q=document.createElement('h2');$('extra').append(q);const d=row([],'two');
+  (function ask(){
+    if(n===10){q.textContent='Score: '+right+' / 10';d.replaceChildren();return}
+    const a=2+R(11),b=2+R(11),op=['+','×'][R(2)],ans=op==='+'?a+b:a*b;
+    q.textContent=a+' '+op+' '+b+' = ?';
+    const set=new Set([ans]);while(set.size<4)set.add(ans+R(11)-5);
+    d.replaceChildren(...[...set].sort(()=>Math.random()-.5).map(v=>btn(v,()=>{n++;if(v===ans)right++;info('Correct: '+right+' / '+n);ask()})));
+  })();
+  info('10 questions');
+},
+react(){
+  let state=0,t;
+  const pad=btn('Tap to start',b=>{
+    if(state===0){state=1;b.textContent='Wait for green...';b.style.background='#b3261e';wait=setTimeout(()=>{state=2;t=performance.now();b.textContent='TAP!';b.style.background='#1b8a4b'},1000+R(3000))}
+    else{clearTimeout(wait);b.textContent=state===1?'Too early! Tap to retry':Math.round(performance.now()-t)+' ms. Tap to retry';b.style.background='';state=0}
+  });
+  pad.style.cssText='width:100%;height:260px';$('extra').append(pad);info('Tap when it turns green');
+},
+colour(){
+  const colours=['#d93025','#188038','#1a73e8','#f9ab00'];let seq=[],pos=0,busy=true;
+  const pads=colours.map((c,i)=>{const b=btn('',()=>{if(busy)return;flash(i);
+    if(i!==seq[pos]){busy=true;info('Game over! Score: '+(seq.length-1)+'. Press Restart');return}
+    if(++pos===seq.length){busy=true;info('Good!');wait=setTimeout(round,900)}});
+    b.style.cssText='background:'+c+';height:120px;opacity:.45';return b});
+  function flash(i){pads[i].style.opacity=1;setTimeout(()=>pads[i].style.opacity=.45,300)}
+  function round(){seq.push(R(4));pos=0;busy=true;info('Watch: level '+seq.length);let k=0;
+    (function play(){if(k<seq.length){flash(seq[k++]);wait=setTimeout(play,600)}else{busy=false;info('Your turn')}})()}
+  row(pads,'two');round();
+}};
+
+function start(g){
+  stop();current=g;score=0;
+  $('menu').hidden=true;$('game').hidden=false;
+  for(const id of ['snake','memory','tap'])$(id).hidden=id!==g;
+  if(g==='snake'){body=[[8,8],[7,8],[6,8]];dir=next=[1,0];place();draw();info('Score: 0');timer=setInterval(step,180)}
+  if(g==='memory')memory();
+  $('extra').replaceChildren();
+  if(extra[g])extra[g]();
+  if(g==='tap'){left=30;playing=true;move();info('Time: 30  Score: 0');timer=setInterval(()=>{left--;info('Time: '+left+'  Score: '+score);if(!left){stop();playing=false;info('Time up! Score: '+score)}},1000)}
+}
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>start(b.dataset.g));
+$('again').onclick=()=>start(current);
+$('back').onclick=()=>{stop();current=null;$('game').hidden=true;$('menu').hidden=false};
+</script>
+</body>
+</html>
